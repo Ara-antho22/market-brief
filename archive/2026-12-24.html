@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Market Brief — December 24, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000; --ink: #f2f2f2; --muted: #8a8a8a; --rule: #3a3a3a;
+    --up: #4ade80; --down: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 22px 90px; }
+
+  header.masthead { text-align: center; padding-bottom: 26px;
+                     border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+              color: var(--muted); font-weight: 600; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 900;
+        font-size: 40px; line-height: 1.12; margin: 14px 0 8px; }
+  .dateline { color: var(--muted); font-size: 14px; }
+
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+        font-size: 30px; text-align: center; margin: 52px 0 26px; }
+  h3 { font-size: 19px; font-weight: 700; margin: 36px 0 8px; }
+  h4 { font-size: 14px; font-weight: 700; margin: 20px 0 6px; letter-spacing: .04em; }
+
+  .intro p { margin: 0 0 16px; }
+
+  table.snapshot { width: 100%; border-collapse: collapse; table-layout: fixed;
+                    font-size: 13px; line-height: 1.4; }
+  table.snapshot td.cell { border: 1px solid var(--ink); padding: 8px 9px;
+                            vertical-align: top; width: 33.33%; }
+  .cell-label { font-weight: 700; font-size: 12.5px; }
+  .cell-value { font-size: 13px; margin-top: 2px; }
+  .cell-na { color: var(--muted); font-style: italic; font-size: 12px; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+  .muted { color: var(--muted); }
+  .proxy { color: var(--muted); font-weight: 400; cursor: help; }
+  .cell-src { display: inline-block; margin-top: 3px; font-size: 10.5px;
+               color: var(--muted); text-decoration: none;
+               border-bottom: 1px dotted var(--muted); }
+  .cell-src:hover { color: var(--ink); }
+  .snapshot-note { text-align: center; color: var(--muted); font-size: 12.5px;
+                    margin-top: 14px; }
+
+  .entry { padding-bottom: 6px; }
+  .entry-label {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin: 36px 0 2px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .entry-label + h3 { margin-top: 0; }
+  .brief { margin: 0 0 10px; }
+
+  /* ---- Archive drawer ---- */
+  .arc-toggle {
+    position: fixed; left: 0; top: 96px; z-index: 40;
+    background: var(--bg); color: var(--muted);
+    border: 1px solid var(--rule); border-left: none;
+    border-radius: 0 4px 4px 0; padding: 10px 12px;
+    font-family: inherit; font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    writing-mode: vertical-rl; cursor: pointer; text-decoration: none;
+  }
+  .arc-toggle:hover { color: var(--ink); border-color: var(--ink); }
+  .arc-scrim {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50;
+    opacity: 0; transition: opacity .2s ease;
+  }
+  .arc-scrim.open { opacity: 1; }
+  .arc-drawer {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 300px; max-width: 84vw;
+    background: #0a0a0a; border-right: 1px solid var(--rule); z-index: 60;
+    transform: translateX(-100%); transition: transform .22s ease;
+    display: flex; flex-direction: column;
+  }
+  .arc-drawer.open { transform: translateX(0); }
+  .arc-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 18px 14px; border-bottom: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink); font-weight: 700;
+  }
+  .arc-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 24px; line-height: 1; cursor: pointer; padding: 0 2px;
+  }
+  .arc-close:hover { color: var(--ink); }
+  .arc-body { overflow-y: auto; padding: 14px 18px 30px; }
+  .arc-count { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .arc-month {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700;
+    border-bottom: 1px solid var(--rule); padding-bottom: 5px; margin: 18px 0 6px;
+  }
+  ul.arc-list { list-style: none; padding: 0; margin: 0; }
+  .arc-item { font-size: 14.5px; padding: 5px 0; }
+  .arc-item a { color: var(--ink); text-decoration: none; }
+  .arc-item a:hover { text-decoration: underline; }
+  .arc-item.current {
+    color: var(--muted); display: flex; justify-content: space-between;
+    align-items: baseline; gap: 8px;
+  }
+  .arc-now { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
+  .arc-empty { color: var(--muted); font-size: 14px; }
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+  .tag { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+          border: 1px solid currentColor; border-radius: 3px; padding: 1px 6px;
+          vertical-align: middle; white-space: nowrap; }
+  details { border-top: 1px solid var(--rule); padding-top: 8px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600;
+             letter-spacing: .04em; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: " ↓"; }
+  details[open] summary::after { content: " ↑"; }
+  summary:hover { color: var(--ink); }
+  .detail { padding-top: 10px; font-size: 16px; color: #d8d8d8; }
+  .detail p { margin: 0 0 14px; }
+  .srcs { font-size: 12.5px; color: var(--muted); }
+  .srcs a { color: var(--muted); }
+
+  .section-note { text-align: center; color: var(--muted); font-size: 13.5px;
+                   margin: -14px 0 24px; }
+  ol.art-list { list-style: none; counter-reset: art; padding: 0; margin: 0; }
+  li.art { counter-increment: art; position: relative; padding: 14px 0 14px 34px;
+            border-bottom: 1px solid rgba(255,255,255,.08); }
+  li.art::before { content: counter(art, decimal-leading-zero); position: absolute;
+                    left: 0; top: 16px; font-size: 12px; font-weight: 700;
+                    color: var(--muted); font-variant-numeric: tabular-nums; }
+  .art-head { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.4;
+               color: var(--ink); text-decoration: none; }
+  .art-head:hover { text-decoration: underline; }
+  .art-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .art-why { font-size: 14.5px; color: #c4c4c4; margin-top: 6px;
+              border-left: 2px solid var(--rule); padding-left: 10px; }
+
+  .cal-list { padding-left: 20px; }
+  .cal-list li { margin-bottom: 8px; }
+  .cal-day { margin-bottom: 4px; }
+  ul.earn-list { list-style: none; padding: 0; margin: 0 0 6px; }
+  ul.earn-list li { font-size: 15px; padding: 3px 0;
+                     border-bottom: 1px solid rgba(255,255,255,.06); }
+  .tick { display: inline-block; min-width: 62px; font-weight: 700;
+           font-variant-numeric: tabular-nums; }
+  .meta { color: var(--muted); font-size: 13px; }
+
+  .gl-cta { text-align: center; margin: 22px 0 0; }
+  .gl-cta p { color: var(--muted); font-size: 13.5px; margin: 0 0 8px; }
+  .gl-cta-btn {
+    display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--ink);
+    text-decoration: none; border: 1px solid var(--rule); border-radius: 4px;
+    padding: 6px 13px;
+  }
+  .gl-cta-btn:hover { border-color: var(--ink); }
+
+  header.masthead { position: relative; }
+  a.gl-top {
+    position: absolute; top: 0; right: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    line-height: 1.2; color: #8a8a8a; text-decoration: none;
+    border: 1px solid #3a3a3a; border-radius: 4px; padding: 6px 11px;
+  }
+  a.gl-top:hover { color: #f2f2f2; border-color: #f2f2f2; }
+  @media (max-width: 620px) { header.masthead { padding-top: 40px; } }
+
+
+  footer.site-foot { text-align: center; font-size: 12.5px; line-height: 1.55;
+                     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+  footer.site-foot.standalone { margin-top: 56px; padding-top: 28px;
+                                border-top: 1px solid #3a3a3a; }
+  footer.site-foot a { color: #8a8a8a; }
+  footer.site-foot .back { margin: 0 0 14px; }
+  footer.site-foot .disc-main { color: #c4c4c4; font-weight: 600; margin: 0 0 6px; }
+  footer.site-foot .disc-fine { color: #8a8a8a; margin: 0 0 6px; }
+  footer.site-foot .built { color: #6a6a6a; font-size: 11.5px; margin: 0; }
+  footer.site-foot a.li-link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
+    float: left; color: #8a8a8a; text-decoration: none; font-size: 12.5px;
+  }
+  footer.site-foot a.li-link:hover { color: #f2f2f2; }
+  footer.site-foot::after { content: ""; display: block; clear: both; }
+  /* On phones the Previous Editions tab is pinned to the bottom-left corner, so on
+     pages that have it, leave room for the LinkedIn link to sit above it. */
+  @media (max-width: 620px) {
+    .arc-toggle ~ .wrap footer.site-foot { padding-bottom: 110px; }
+  }
+
+
+  hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 52px 0; }
+
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    h1 { font-size: 30px; } h2 { font-size: 24px; }
+    table.snapshot, table.snapshot tbody, table.snapshot tr, table.snapshot td.cell {
+      display: block; width: 100%; }
+    table.snapshot td.cell { border-top: none; }
+    table.snapshot tr:first-child td.cell:first-child { border-top: 1px solid var(--ink); }
+    .tick { min-width: 54px; }
+    .desktop-only { display: none; }
+    .mobile-only { display: block; }
+    .arc-toggle { top: auto; bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <button class="arc-toggle desktop-only" id="arcToggle" aria-expanded="false"
+          aria-controls="arcDrawer">Previous Editions</button>
+  <a class="arc-toggle mobile-only" href="../archive.html">Previous Editions</a>
+
+  <div class="arc-scrim" id="arcScrim" hidden></div>
+  <aside class="arc-drawer" id="arcDrawer" aria-label="Previous editions" hidden>
+    <div class="arc-head">
+      <span>Previous Editions</span>
+      <button class="arc-close" id="arcClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="arc-body">
+      <div class="arc-count">101 editions</div>
+      <div class="arc-month">December 2026</div><ul class="arc-list"><li class="arc-item current">Thursday 12/24<span class="arc-now">reading</span></li><li class="arc-item"><a href="2026-12-23.html">Wednesday 12/23</a></li><li class="arc-item"><a href="2026-12-22.html">Tuesday 12/22</a></li><li class="arc-item"><a href="2026-12-21.html">Monday 12/21</a></li><li class="arc-item"><a href="2026-12-18.html">Friday 12/18</a></li><li class="arc-item"><a href="2026-12-17.html">Thursday 12/17</a></li><li class="arc-item"><a href="2026-12-16.html">Wednesday 12/16</a></li><li class="arc-item"><a href="2026-12-15.html">Tuesday 12/15</a></li><li class="arc-item"><a href="2026-12-14.html">Monday 12/14</a></li><li class="arc-item"><a href="2026-12-11.html">Friday 12/11</a></li><li class="arc-item"><a href="2026-12-10.html">Thursday 12/10</a></li><li class="arc-item"><a href="2026-12-09.html">Wednesday 12/9</a></li><li class="arc-item"><a href="2026-12-08.html">Tuesday 12/8</a></li><li class="arc-item"><a href="2026-12-07.html">Monday 12/7</a></li><li class="arc-item"><a href="2026-12-04.html">Friday 12/4</a></li><li class="arc-item"><a href="2026-12-03.html">Thursday 12/3</a></li><li class="arc-item"><a href="2026-12-02.html">Wednesday 12/2</a></li><li class="arc-item"><a href="2026-12-01.html">Tuesday 12/1</a></li></ul><div class="arc-month">November 2026</div><ul class="arc-list"><li class="arc-item"><a href="2026-11-30.html">Monday 11/30</a></li><li class="arc-item"><a href="2026-11-27.html">Friday 11/27</a></li><li class="arc-item"><a href="2026-11-26.html">Thursday 11/26</a></li><li class="arc-item"><a href="2026-11-25.html">Wednesday 11/25</a></li><li class="arc-item"><a href="2026-11-24.html">Tuesday 11/24</a></li><li class="arc-item"><a href="2026-11-23.html">Monday 11/23</a></li><li class="arc-item"><a href="2026-11-20.html">Friday 11/20</a></li><li class="arc-item"><a href="2026-11-19.html">Thursday 11/19</a></li><li class="arc-item"><a href="2026-11-18.html">Wednesday 11/18</a></li><li class="arc-item"><a href="2026-11-17.html">Tuesday 11/17</a></li><li class="arc-item"><a href="2026-11-16.html">Monday 11/16</a></li><li class="arc-item"><a href="2026-11-13.html">Friday 11/13</a></li><li class="arc-item"><a href="2026-11-12.html">Thursday 11/12</a></li><li class="arc-item"><a href="2026-11-11.html">Wednesday 11/11</a></li><li class="arc-item"><a href="2026-11-10.html">Tuesday 11/10</a></li><li class="arc-item"><a href="2026-11-09.html">Monday 11/9</a></li><li class="arc-item"><a href="2026-11-06.html">Friday 11/6</a></li><li class="arc-item"><a href="2026-11-05.html">Thursday 11/5</a></li><li class="arc-item"><a href="2026-11-04.html">Wednesday 11/4</a></li><li class="arc-item"><a href="2026-11-03.html">Tuesday 11/3</a></li><li class="arc-item"><a href="2026-11-02.html">Monday 11/2</a></li></ul><div class="arc-month">October 2026</div><ul class="arc-list"><li class="arc-item"><a href="2026-10-30.html">Friday 10/30</a></li><li class="arc-item"><a href="2026-10-29.html">Thursday 10/29</a></li><li class="arc-item"><a href="2026-10-28.html">Wednesday 10/28</a></li><li class="arc-item"><a href="2026-10-27.html">Tuesday 10/27</a></li><li class="arc-item"><a href="2026-10-26.html">Monday 10/26</a></li><li class="arc-item"><a href="2026-10-23.html">Friday 10/23</a></li><li class="arc-item"><a href="2026-10-22.html">Thursday 10/22</a></li><li class="arc-item"><a href="2026-10-21.html">Wednesday 10/21</a></li><li class="arc-item"><a href="2026-10-20.html">Tuesday 10/20</a></li><li class="arc-item"><a href="2026-10-19.html">Monday 10/19</a></li><li class="arc-item"><a href="2026-10-16.html">Friday 10/16</a></li><li class="arc-item"><a href="2026-10-15.html">Thursday 10/15</a></li><li class="arc-item"><a href="2026-10-14.html">Wednesday 10/14</a></li><li class="arc-item"><a href="2026-10-13.html">Tuesday 10/13</a></li><li class="arc-item"><a href="2026-10-12.html">Monday 10/12</a></li><li class="arc-item"><a href="2026-10-09.html">Friday 10/9</a></li><li class="arc-item"><a href="2026-10-08.html">Thursday 10/8</a></li><li class="arc-item"><a href="2026-10-07.html">Wednesday 10/7</a></li><li class="arc-item"><a href="2026-10-06.html">Tuesday 10/6</a></li><li class="arc-item"><a href="2026-10-05.html">Monday 10/5</a></li><li class="arc-item"><a href="2026-10-02.html">Friday 10/2</a></li><li class="arc-item"><a href="2026-10-01.html">Thursday 10/1</a></li></ul><div class="arc-month">September 2026</div><ul class="arc-list"><li class="arc-item"><a href="2026-09-30.html">Wednesday 9/30</a></li><li class="arc-item"><a href="2026-09-29.html">Tuesday 9/29</a></li><li class="arc-item"><a href="2026-09-28.html">Monday 9/28</a></li><li class="arc-item"><a href="2026-09-25.html">Friday 9/25</a></li><li class="arc-item"><a href="2026-09-24.html">Thursday 9/24</a></li><li class="arc-item"><a href="2026-09-23.html">Wednesday 9/23</a></li><li class="arc-item"><a href="2026-09-22.html">Tuesday 9/22</a></li><li class="arc-item"><a href="2026-09-21.html">Monday 9/21</a></li><li class="arc-item"><a href="2026-09-18.html">Friday 9/18</a></li><li class="arc-item"><a href="2026-09-17.html">Thursday 9/17</a></li><li class="arc-item"><a href="2026-09-16.html">Wednesday 9/16</a></li><li class="arc-item"><a href="2026-09-15.html">Tuesday 9/15</a></li><li class="arc-item"><a href="2026-09-14.html">Monday 9/14</a></li><li class="arc-item"><a href="2026-09-11.html">Friday 9/11</a></li><li class="arc-item"><a href="2026-09-10.html">Thursday 9/10</a></li><li class="arc-item"><a href="2026-09-09.html">Wednesday 9/9</a></li><li class="arc-item"><a href="2026-09-08.html">Tuesday 9/8</a></li><li class="arc-item"><a href="2026-09-07.html">Monday 9/7</a></li><li class="arc-item"><a href="2026-09-04.html">Friday 9/4</a></li><li class="arc-item"><a href="2026-09-03.html">Thursday 9/3</a></li><li class="arc-item"><a href="2026-09-02.html">Wednesday 9/2</a></li><li class="arc-item"><a href="2026-09-01.html">Tuesday 9/1</a></li></ul><div class="arc-month">August 2026</div><ul class="arc-list"><li class="arc-item"><a href="2026-08-31.html">Monday 8/31</a></li><li class="arc-item"><a href="2026-08-28.html">Friday 8/28</a></li><li class="arc-item"><a href="2026-08-26.html">Wednesday 8/26</a></li><li class="arc-item"><a href="2026-08-25.html">Tuesday 8/25</a></li><li class="arc-item"><a href="2026-08-24.html">Monday 8/24</a></li><li class="arc-item"><a href="2026-08-21.html">Friday 8/21</a></li><li class="arc-item"><a href="2026-08-20.html">Thursday 8/20</a></li><li class="arc-item"><a href="2026-08-19.html">Wednesday 8/19</a></li><li class="arc-item"><a href="2026-08-18.html">Tuesday 8/18</a></li><li class="arc-item"><a href="2026-08-17.html">Monday 8/17</a></li><li class="arc-item"><a href="2026-08-14.html">Friday 8/14</a></li><li class="arc-item"><a href="2026-08-13.html">Thursday 8/13</a></li><li class="arc-item"><a href="2026-08-12.html">Wednesday 8/12</a></li><li class="arc-item"><a href="2026-08-11.html">Tuesday 8/11</a></li><li class="arc-item"><a href="2026-08-10.html">Monday 8/10</a></li><li class="arc-item"><a href="2026-08-05.html">Wednesday 8/5</a></li><li class="arc-item"><a href="2026-08-04.html">Tuesday 8/4</a></li><li class="arc-item"><a href="2026-08-03.html">Monday 8/3</a></li></ul>
+    </div>
+  </aside>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="gl-top" href="../glossary.html">Glossary</a>
+    <div class="eyebrow">Daily Market Brief</div>
+    <h1>Morning Edition</h1>
+    <div class="dateline">Thursday, December 24, 2026</div>
+  </header>
+
+  <h2>Newsletter Summary</h2>
+  <div class="intro"><p>Equities grinded higher into the holiday stretch, with the S&amp;P 500 up 0.82% to 7,378.44 and the Nasdaq outpacing at 1.14% to 25,028.96 on the back of the six-month US-China trade truce extension. The Dow added 0.65% to 50,106.46 while the Russell 2000 lagged at 0.45%. Oil jumped 2.57% to $86.64 as Trump eased Iran tanker-attack fears, a move that lands alongside Reuters data showing pre-Christmas pump prices at their highest since Y2K. The VIX still rose 2.06% to 17.35 even as stocks rallied, a modest but notable divergence. Credit held mostly steady but moved the wrong way for a risk-on tape: HY OAS widened 0.28% to 3.58 and IG OAS widened 1.04% to 0.97, both small moves in absolute terms but notable with Kalshi now pricing an 88% chance of a January Fed hike after PCE inflation accelerated to 3.8% with core at a three-year high. SOFR crept up 0.48% to 4.19% as funding costs continue drifting with the repriced hike path.</p></div>
+
+  <hr class="rule">
+
+  <h2>Markets Snapshot</h2>
+  <table class="snapshot"><tr><td class="cell"><div class="cell-label">S&amp;P 500</div><div class="cell-value">7,378.44 <span class="up">+0.82% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">NASDAQ Composite</div><div class="cell-value">25,028.96 <span class="up">+1.14% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/NASDAQCOM" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">Dow Jones</div><div class="cell-value">50,106.46 <span class="up">+0.65% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/DJIA" target="_blank" rel="noopener">source</a></td></tr><tr><td class="cell"><div class="cell-label">Russell 2000<span class="proxy" title="Tracked via iShares Russell 2000 ETF as a proxy">*</span></div><div class="cell-value">266.77 <span class="up">+0.45% &uarr;</span></div><a class="cell-src" href="https://finnhub.io/quote/IWM" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">FTSE 100<span class="proxy" title="Tracked via iShares MSCI United Kingdom ETF as a proxy">*</span></div><div class="cell-value">46.11 <span class="up">+0.96% &uarr;</span></div><a class="cell-src" href="https://finnhub.io/quote/EWU" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">Euro Stoxx 50<span class="proxy" title="Tracked via SPDR EURO STOXX 50 ETF as a proxy">*</span></div><div class="cell-value">63.28 <span class="up">+0.72% &uarr;</span></div><a class="cell-src" href="https://finnhub.io/quote/FEZ" target="_blank" rel="noopener">source</a></td></tr><tr><td class="cell"><div class="cell-label">Nikkei 225</div><div class="cell-value">60,615.39 <span class="up">+0.70% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/NIKKEI225" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">Shanghai Composite<span class="proxy" title="Tracked via Xtrackers Harvest CSI 300 ETF as a proxy">*</span></div><div class="cell-value">28.82 <span class="down">-0.31% &darr;</span></div><a class="cell-src" href="https://finnhub.io/quote/ASHR" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">MSCI Frontier Markets</div><div class="cell-na">unavailable</div></td></tr><tr><td class="cell"><div class="cell-label">WTI Crude Oil</div><div class="cell-value">86.64 <span class="up">+2.57% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/DCOILWTICO" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">Gold Spot Price /Oz<span class="proxy" title="Tracked via SPDR Gold Shares ETF as a proxy">*</span></div><div class="cell-value">331.31 <span class="up">+0.49% &uarr;</span></div><a class="cell-src" href="https://finnhub.io/quote/GLD" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">U.S. High Yield Corporate Bond ETF<span class="proxy" title="Tracked via iShares iBoxx High Yield Corporate Bond ETF as a proxy">*</span></div><div class="cell-value">76.20 <span class="up">+0.11% &uarr;</span></div><a class="cell-src" href="https://finnhub.io/quote/HYG" target="_blank" rel="noopener">source</a></td></tr><tr><td class="cell"><div class="cell-label">U.S. Dollar Index (Broad)<span class="proxy" title="Fed Broad Trade-Weighted Dollar Index, not DXY; see glossary">*</span></div><div class="cell-value">125.88 <span class="up">+0.08% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/DTWEXBGS" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">10-Year Treasury Yield</div><div class="cell-value">5.02% <span class="flat">+0.00% &ndash;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">CBOE Volatility Index</div><div class="cell-value">17.35 <span class="up">+2.06% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/VIXCLS" target="_blank" rel="noopener">source</a></td></tr><tr><td class="cell"><div class="cell-label">U.S. Consumer Price Index</div><div class="cell-value">3.73% <span class="muted">YoY</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/CPIAUCSL" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">U.S. Unemployment Rate</div><div class="cell-value">4.0% <span class="muted">(-0.1 pp)</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/UNRATE" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">U.S. Secured Overnight Financing Rate</div><div class="cell-value">4.19% <span class="up">+0.48% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/SOFR" target="_blank" rel="noopener">source</a></td></tr><tr><td class="cell"><div class="cell-label">High Yield OAS Spread</div><div class="cell-value">3.58% <span class="up">+0.28% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">Investment Grade OAS Spread</div><div class="cell-value">0.97% <span class="up">+1.04% &uarr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener">source</a></td><td class="cell"><div class="cell-label">2-Year Treasury Yield</div><div class="cell-value">4.85% <span class="down">-0.21% &darr;</span></div><a class="cell-src" href="https://fred.stlouisfed.org/series/DGS2" target="_blank" rel="noopener">source</a></td></tr></table>
+  <div class="snapshot-note">
+    Sources: <a href="https://fred.stlouisfed.org/">FRED (Federal Reserve Bank of
+    St.&nbsp;Louis)</a> and <a href="https://finnhub.io/">Finnhub</a>. Cells marked *
+    use a listed ETF as a proxy for the underlying index; hover the asterisk for the
+    instrument used.
+  </div>
+  
+  <div class="gl-cta">
+    <p>Confused about what an acronym means? Check out our glossary to learn more
+    about a specific term.</p>
+    <a class="gl-cta-btn" href="../glossary.html">Open the glossary &rarr;</a>
+  </div>
+  
+  <hr class="rule">
+  <h2>Moving the Market</h2>
+  <p class="section-note">World events with the reach to move markets, and the line on
+  why each one matters.</p>
+  <ol class="art-list">
+        <li class="art">
+          <a class="art-head" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQM1dNMnJuMnRzZERvTHIxMGtfeEt6VHpnTkRjNmtmdTE3MnFJMGpmMXdoUGxFVW16RGNzTFBPeWd3M1dkWm44SFdENE95elJneDhPLWd6bDh0UlVmbUZFaFVTOTVNNGpYYWtLZVkxbXVVTTJGaHZETVNuWDBRV0dTYm96RGM?oc=5" target="_blank" rel="noopener">Energy supply shock from Iran war will cast ‘dark and long shadow’, warns IEA</a>
+          <div class="art-meta">Financial Times · 1d ago</div>
+          <div class="art-why">IEA warns Iran conflict will constrain oil supply for an extended period, keeping crude price risk elevated into 2027.</div>
+        </li>
+        <li class="art">
+          <a class="art-head" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPSU9ady1hTzdBNUE3cnp3SXNCd1JhV3BhX2g2RUg5ZG81RXZVTC13V0xTOElyMUNzcUp3bzhxUG8zYWVxX2JtUHU4UnllY3dEVXFMcHRHVEVKaGJjRTFJYlFXM0dINjVUdG0weTRPdE9ZVkp0M2VxTzBRTHBZSXlQOFFKTWJ1STBRS3FnVlpoV1ZUYVk5VXZ5WDJyZEJKZw?oc=5" target="_blank" rel="noopener">US, China agree to extend trade truce for six months despite chip tensions</a>
+          <div class="art-meta">Reuters · just now</div>
+          <div class="art-why">US-China trade truce extended six months, removing a near-term tariff/chip-war tail risk for risk assets.</div>
+        </li>
+        <li class="art">
+          <a class="art-head" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPY3BOWjVRdkdWa2RReHFIQklVcnNINzlKY1c4S3Y0ZzFZeF85S2NmRUZSazZtcG9rY3FiMldVT2kweWt4UV93aGdYS3gybEN1T3VyajlZUTNhM3pNMzVWVjdvdjBSSE1ueGUtWENVNXZtQ056cE1UelFKcng5c2tyek5jb0pXR2F3NjFRNXVkbjREVzEtN01XbTNEdnVCMGtLVGo1ckpQYnphRUlpYkd6NTRZc2ZtcTdxQlVRQ1hhdmhKZ1BlaGhfclJoZWpWbXM?oc=5" target="_blank" rel="noopener">Fed&#x27;s favored inflation measure shows prices climbed 3.8% last month, above the central bank&#x27;s target</a>
+          <div class="art-meta">PBS · 21h ago</div>
+          <div class="art-why">Fed&#x27;s preferred inflation gauge rose above target, reinforcing rate-hike bets and pressuring yields and the dollar.</div>
+        </li>
+        <li class="art">
+          <a class="art-head" href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBkV2gyS3ZKNXBYazhJNll2cjJjNWNzd01oNDc0WkNUQ1YxbVNZeWdEdVU0d2gtZmNpWlkyVjBCRmRydzhQOG5feng1bE80MWx6VkFESkdSam0wQmhtNVkzdzlEOVo5ZE5XRTQ3RVRMcmlUVTBHa0E?oc=5" target="_blank" rel="noopener">Oaktree Warns $1.7 Trillion Junk Debt Maturity Wall Is Largest It Has Ever Seen</a>
+          <div class="art-meta">BigGo Finance · 8h ago</div>
+          <div class="art-why">Oaktree flags record $1.7tn junk debt maturity wall, a direct credit-spread and refinancing risk for leveraged credit.</div>
+        </li>
+        <li class="art">
+          <a class="art-head" href="https://news.google.com/rss/articles/CBMixgJBVV95cUxPZ2lFMHZzbWh2SHgxWnNlWnR6M0pIRm5heWFtaUdYLWlPaDNwNGNzNnBqMVA1ckd5ZmctQ1lHLU9NNXdQNkc1NWFwbVRJZHNhQXFZMG5ycHhzSmJROUFUUER5ZVNMQkJDTFBhMU5uRlRfUjBkRGRHSjNJRFBhYl9pamEwSWw3UU9LcVNaVElyQVM3R3pEMWRPQXBhNzIyVEtrcWt0TEVQTG1kcXFrU0JuMGpYX2dhM2lyY3pSTlBRR0Z5bzQ3RHRydzJjV0k4QXZxUUNxQlY4QWFYalp2emt0M1I1ZVFCRW9ma0ZNVlgwWGp5ak8tV2hoZnRhOTZ4T3NWcEkzVDJJODRhZHNnckVGNGcxMkRaVXFZb19vaURPdHlRX1M1eXh5TUdBeDRZMjZOUTF6X25Wc1lQbVI4bWVTTTJ6TWhqZw?oc=5" target="_blank" rel="noopener">Fed Chair Kevin Warsh Just Took a 7-Word Jab at President Donald Trump Over Interest Rates, and Wall Street Would Be Wise to Pay Attention</a>
+          <div class="art-meta">The Globe and Mail · 3h ago</div>
+          <div class="art-why">Fed Chair Warsh publicly rebuffs Trump on rates, highlighting policy independence risk that could unsettle rate expectations.</div>
+        </li></ol>
+
+  <hr class="rule">
+
+  <h2>Macro Update</h2>
+  
+    <article class="entry">
+      
+      <h3>January Hike Odds Climb as Core PCE Hits Three-Year High</h3>
+      <p class="brief">Kalshi markets now price an 88% probability of a Fed hike in January after PCE data showed headline inflation at 3.8% with the core rate at a three-year high, while CPI YoY sits at 3.73%. This matters because it flips the recent cuts narrative toward tightening, and SOFR is already reflecting it, up 0.48% to 4.19%, which raises floating-rate funding costs across leveraged balance sheets. Credit spreads are confirming the shift even as equities rally.</p>
+      <details id="macro-0">
+        <summary>Read more</summary>
+        <div class="detail"><p>Kalshi contracts imply an 88% chance of a Fed hike at the January meeting, a repricing that followed data showing the Fed&#x27;s preferred PCE gauge climbing to 3.8% year over year with the core measure at a three-year high, per PBS and the National Association of Wholesaler-Distributors. The CPI index in today&#x27;s data was essentially flat at 337.20, down 0.08%, while CPI YoY held at 3.73%. SOFR rose 0.48% to 4.19%, moving in the same direction as the hike odds.</p><p>The transmission mechanism runs through the front end and floating reference rates rather than the 10-year, which is why UST2 actually fell 0.21% to 4.85% while UST10 held flat at 5.02%. SOFR is the rate leveraged loans and revolvers are priced off, so a higher-for-longer or hiking path raises cash interest expense on floating-rate capital structures directly and immediately, independent of what happens to long-duration Treasuries.</p><p>Credit is already pricing some of this: HY OAS widened 0.28% to 3.58 and IG OAS widened 1.04% to 0.97, modest moves but notable because they occurred on a day equities rallied broadly. That divergence matters alongside Oaktree&#x27;s warning, covered by BigGo Finance and Livemint, that the junk market faces its largest-ever maturity wall at $1.7 trillion. Higher base rates arriving just as that wall needs refinancing raises the economics of every rollover for weaker issuers, even with HYG only marginally higher today at 76.20.</p><p>Watch the January FOMC decision itself against the 88% priced probability, along with the next PCE and CPI prints for confirmation that core inflation is still sticky rather than rolling over. A break in the read would be HY OAS reversing its widening or SOFR stabilizing even as hike odds stay elevated, which would suggest the market is separating policy-rate risk from credit risk rather than letting one drive the other.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE4zOWs2RWJEQk5na3h5TzhDdU83WXc5OFN3djFxUUljdlJPTWNvSldCUFpka3NRZ3lpd1FMcDIxdUxBblJXYnV1Y3ZRNktBUVFXMGhGLVdjVTFGZ3FFN3hXd3RHUDhTYWFKcFg1ZjV3?oc=5" target="_blank" rel="noopener">Kalshi News</a> · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOLWR5eWJqRHdIWWs4MFpVSFBlRmxjRlc5V2o2Y0VYYWFoVndxbFc2djdmbkZadkRlUzVMbW1NY0NYaGtRQ2FIVzdZME1iZE1OdVZyaXdYN3ZURGVvd0o4NUZYQjFpRE5NQWUyMHd2d01XR3pKdTRiYUtzUFc4eTRjYjllMUx5d0tHZ0w2RkEyTHJjaWNvQWRCcTU1S2JEX0k?oc=5" target="_blank" rel="noopener">National Association of Wholesaler-Distributors</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBkV2gyS3ZKNXBYazhJNll2cjJjNWNzd01oNDc0WkNUQ1YxbVNZeWdEdVU0d2gtZmNpWlkyVjBCRmRydzhQOG5feng1bE80MWx6VkFESkdSam0wQmhtNVkzdzlEOVo5ZE5XRTQ3RVRMcmlUVTBHa0E?oc=5" target="_blank" rel="noopener">BigGo Finance</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      
+      <h3>Trade Truce Extension Lifts Risk Appetite</h3>
+      <p class="brief">The US and China agreed to extend their trade truce by six months despite ongoing chip tensions, and the headline is the cited driver behind today&#x27;s broad equity rally, led by the Nasdaq&#x27;s 1.14% gain. International benchmarks followed, with the FTSE up 0.96%, Eurostoxx up 0.72%, and the Nikkei up 0.70%, though Shanghai actually fell 0.31%. The VIX rising 2.06% alongside the rally is the detail worth flagging rather than ignoring.</p>
+      <details id="macro-1">
+        <summary>Read more</summary>
+        <div class="detail"><p>Reuters and the BBC reported the six-month extension of the US-China trade truce despite unresolved chip-export tensions, and Anadolu Ajansı framed it as the catalyst for a global equity rally heading into Christmas. The Nasdaq led US gains at 1.14% to 25,028.96, ahead of the S&amp;P&#x27;s 0.82% and the Dow&#x27;s 0.65%. International markets broadly followed, FTSE up 0.96%, Eurostoxx up 0.72%, Nikkei up 0.70%, while Shanghai was the outlier, down 0.31%.</p><p>Removing near-term tariff escalation risk extends visibility on multinational revenue and semiconductor supply chains, which compresses the equity risk premium disproportionately for the names most exposed to that specific tail risk, explaining why the Nasdaq outpaced the Dow by roughly half a point. DXY was essentially flat at 0.08% and gold rose a modest 0.49%, consistent with a market absorbing good news on growth rather than repricing the dollar or seeking safety.</p><p>The VIX still rose 2.06% to 17.35 even as the S&amp;P gained 0.82%, a divergence that typically shows up when options markets are hedging a separate risk, in this case most plausibly the January hike odds rather than the trade headline. Shanghai&#x27;s decline despite a US-China headline that reads as de-escalatory suggests local investors are not treating the truce as a clean positive for Chinese assets specifically, which is worth separating from the read-through for US mega-cap tech.</p><p>Watch whether the truce extension produces concrete follow-through on chip export licensing, since the headlines note tensions persist despite the truce. Also watch whether Shanghai closes the gap with developed-market benchmarks in subsequent sessions or continues to lag, which would tell you whether the rally is genuinely global or concentrated in US and European risk assets.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPSU9ady1hTzdBNUE3cnp3SXNCd1JhV3BhX2g2RUg5ZG81RXZVTC13V0xTOElyMUNzcUp3bzhxUG8zYWVxX2JtUHU4UnllY3dEVXFMcHRHVEVKaGJjRTFJYlFXM0dINjVUdG0weTRPdE9ZVkp0M2VxTzBRTHBZSXlQOFFKTWJ1STBRS3FnVlpoV1ZUYVk5VXZ5WDJyZEJKZw?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1X3l4NWdPQUNGU1MyLUw0cHRnNl9SME9HYzVMQ1owekxxOUM2X0lDWVI5bllqUWdjOEozN1hYaWlpeEgwQ0UxWmVLd1BkdVBTTXV4VmpBZFkxSjQ?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDBTVkhRSVhWUFdfdUx6eTJ0ZXh2Q3Y0VlJ0VEtBQ2RBWnpwcmpKWGh3OVRrM2Y1SHlrbVdFd1Y4MDcwNks5bDNFMEk4NjBNaEMxRm5ZZkpfTzVSeWJRbTEwRm1zcUoxRkUyLURERHpYelpnanNFRGV0bm1TczZVSGRRUjNuWlFYN2hvc05zem50elpkQjhYODVFWEtCeGZScGpPMFl1el9PVWQ1X1BnSWx6Vzc?oc=5" target="_blank" rel="noopener">Anadolu Ajansı</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      
+      <h3>Labor Market Cooling Beneath the Surface</h3>
+      <p class="brief">Job postings plunged 15% in November, the largest monthly drop since 2020, even as weekly jobless claims stayed unchanged at historically low levels and the unemployment rate in today&#x27;s data ticked down to 4.00%. Private-sector wage growth hit a nearly six-year low while government payroll growth moved the opposite direction. The gap between soft forward-looking postings data and still-benign claims is the detail credit desks should be tracking.</p>
+      <details id="macro-2">
+        <summary>Read more</summary>
+        <div class="detail"><p>BigGo Finance reported job postings fell 15% in November, the largest monthly decline since 2020. That sits alongside an unemployment rate of 4.00%, down 2.44% in today&#x27;s reading, and weekly jobless claims that Yahoo Finance described as unchanged at historically low levels. 24/7 Wall St separately flagged private-sector wage growth at a nearly six-year low, with government payroll growth moving in the opposite direction.</p><p>Postings are a leading indicator of hiring intent while claims and the unemployment rate are coincident or lagging, which is why the headline labor market can still look fine even as the forward-looking data deteriorates. A 15% monthly drop in postings alongside decelerating private wage growth signals employers pulling back on hiring plans before that shows up in layoffs or claims data.</p><p>For leveraged consumer-facing and staffing-exposed credits, softer postings and decelerating wage growth compress the earnings base just as Oaktree is flagging a record $1.7 trillion junk maturity wall that needs refinancing. That combination, weaker underlying demand signals meeting a record refinancing calendar, is a plausible contributor to the modest widening already visible in HY OAS, up 0.28% to 3.58, even on a day the broader equity tape rallied on the trade truce.</p><p>Watch the next postings and wage data for confirmation that the November drop was not a one-off, and watch whether jobless claims start moving with a lag the way postings have already turned. A continued wage growth slowdown would complicate the Fed&#x27;s case for a January hike built on sticky PCE and core inflation, since a cooling labor market cuts against the demand-side inflation story even as price data stays elevated.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1fYWloTWRJNXZiOEFFUFhxUmJHd2pOZ3lTX3NqYm9PS3dNaC1JeklIOWEtU3VsdVV3N0xoVWRVTEcySlRVSk5PUkFKWU9lUEZuUHg0SS0yYUIyenFfZm1YWElxRUlOWUVPNktJMTVYSWFVbDZIN3c?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiogJBVV95cUxQd1lOUXFrR0hWeHJaYzhTSlBsMUxlVjZwa095aEN6QUJQb0JQLU1VQWRBVndwb0ZFRDR2d083SW03Vm5ZbjdNdFFCSjdyaWZWNWhOWkpXTmZ3LWpMTG8xY1RwaEV6QnNwekl5dWlWUjBwdnpFbWlqN2c0VFdkbHlhNGdQdnUzYzIwSFdlVk1MbHNPaGRhRC1nNWV0Ykdrbm1oXzNtdkJGZUhsR2l1REs0cVNPOFZWNkQzZjgtOVlsbzZNdHJjVnNzVmJyME9qUnZCSWZvTFppOGxmOTg4N0x5NUJOMG5IbzJITG9XSkM4bDBxT3N2cTJ5c3JlWjZuNmg1czBFZE9EbkpSWm9rXzNISkx0UGhvcTBoVkY4a3BuWGRKQQ?oc=5" target="_blank" rel="noopener">24/7 Wall St.</a> · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUVNwZERYWURaaGhHMFlON2diSW56Yjd5d2pQSGNuTEhkNDFoMzEtYXRxRnJoSmNBamc1eXYtanF5Sk1FSEd2T21kVXlYejdudmp1NjFSV3ZhNXg1MUV5eG9jNmtJQW1yNm5NbkF4c3Fta0ppckh3bTFQMy1HZDJwaU9GRmpvRnJmQjdV?oc=5" target="_blank" rel="noopener">Yahoo Finance Singapore</a></div></div>
+      </details>
+    </article>
+
+  <hr class="rule">
+
+  <h2>Sector Update</h2>
+  
+    <article class="entry">
+      <div class="entry-label">Energy <span class="tag up">XLE +0.15%</span></div>
+      <h3>Crude swings on Iran, XLE lags</h3>
+      <p class="brief">WTI jumped 2.57% to 86.64 even as energy equities barely moved, with XLE up just 0.15% on the session. The gap reflects a market still digesting Reuters reporting that oil settled 3% lower after Trump ruled out immediate military action against Iran, a headline that deflated the geopolitical premium before today&#x27;s bounce. Credit spreads ticked wider across both HY and IG even as the S&amp;P rallied 0.82%, a small but notable divergence for a risk-on tape.</p>
+      <details id="sector-0">
+        <summary>Read more</summary>
+        <div class="detail"><p>Crude is trading on Iran headlines rather than fundamentals right now. Reuters reported oil settled 3% lower after Trump ruled out an immediate strike, and the subsequent 2.57% rebound in WTI to 86.64 today shows how quickly the risk premium is being priced back in and out as the diplomatic picture shifts. A separate piece on &#x27;Oil Prices: What Comes Next After Trump Holds Off on an Iran Strike&#x27; frames the market as waiting on the next data point rather than trading a resolved outcome, consistent with a commodity whipsawing on headline risk rather than on a change in supply-demand balance.</p><p>XLE&#x27;s 0.15% gain against a 2.57% move in the underlying commodity is the story of the day in energy equities. The sector is not translating crude&#x27;s rebound into share price performance, which suggests investors are treating today&#x27;s bounce as a reversal of yesterday&#x27;s Iran-driven selloff rather than a fresh bullish signal. The retail-investor piece naming specific oil names being watched on Brent swings, alongside the EOG Resources versus Diamondback comparison pieces, points to a market more focused on single-name positioning and relative value within E&amp;P than on making a sector-wide directional bet on crude.</p><p>The one financing data point in today&#x27;s set is TC Energy&#x27;s C$5.83 billion in pipeline investments aimed at long-term growth, a reminder that midstream capex commitments are still being made even as credit spreads widen modestly, with HY OAS up 0.28% to 3.58 and IG OAS up 1.04% to 0.97. SOFR ticking up to 4.19% raises the floating-rate cost of any project financing at the margin, though the moves in both spreads and the base rate are small enough that they do not yet constrain capital allocation for well-capitalized midstream names.</p><p>The setup into the next session is binary on the Iran headline flow. Any escalation that reintroduces strike risk would likely reverse today&#x27;s crude gain quickly given how fast the market round-tripped on the prior de-escalation news, while continued calm would leave oil searching for a fundamental catalyst, with the weekly US crude stock build against declining reserves offering one data point to watch. Energy equities look likely to keep underperforming the commodity&#x27;s swings until the geopolitical premium either resolves or stabilizes enough for positioning to catch up.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOSm03RGZUdlRybC1fcC0tMmJPMzc4eTBkN1o5NFFWMlpXUHZKdncxQXdCcDRXWldyM2NkNmJjMFVPcmVCU0hhV1B5N09FNTFlOFpZZWtDcVFVTElDRGx4WGVaajZwcFFhYld3VG92TEVWblFfM2xNMUw1VURsVVQyYTNBc2p1ZmViMHlFY0ZCbXMzajZuNl9fU0lPWlFwQzNJaVdFMzkwc2xxbEN3d0JYRGE5dw?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOdTVpZzlRNmpjQzN4a05xME1zc0xORVFPM01DSGVyM0xRUHN5Z2hsTnVpVUFZSG12Z1RkNGc2Vl9xUUtXRzRtclNrYnY5Zmt1V2VBWkxGbkJGWUNheEFmeEVlV2Jlbm9McGFtWHl1NzhVenVrTDlkRS1iZDEwLXVSdk5fS0RuVDlkZU92NEpxTjd0X1lXVHdUWHI4NUtmcFI4M0NkX2xzRmVpUkxPMmxRSms2ZU5VY2ZJMGkwNHB3?oc=5" target="_blank" rel="noopener">TradingView</a> · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPSUZ5MlM5UjlQTGRpbHI3cTNXSVFYZmM3RkZFNXdjRklSRjFyYjVjN3llcUhQMnlNeFRHY0FCMGlteGp5MnFDVThBSjBkd09wYzNvZUE3bVFiejVZU0RyN1pKVUVBZndBQUJGLWE2b0o0NmFJQWZ5aldBNjdPa000Z0ZzWEh0d3FMMjY5SWtCRnZvOFdJU2t5MGFvcnRhV04zQzhn?oc=5" target="_blank" rel="noopener">Around Prague</a> · <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOQWViTlpPUWU0NURldHFaTmhaLW9CUjctMy13Q3NiNnFET1FCQ0xzZWhEMl9QOHI0S0d2UDNPaVBmbnYyQi1QM2FadWctSXdpOHd3eEtkcjA0LU1oN0hiQ2VaU1JlM0FqZ0x3UGRsWVNCTmkzaHRjbGxxc2EyMERydmNZSHgwUHBPdEZwQnNlYw?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Technology <span class="tag up">XLK +1.26%</span></div>
+      <h3>Chip curbs loom, software rotation builds</h3>
+      <p class="brief">XLK closed up 1.26%, outpacing both the S&amp;P 500 (+0.82%) and Nasdaq (+1.14%), even as Bloomberg flagged stricter chip export rules as a threat to the sector&#x27;s four-day advance. The tape shrugged off that overhang today, but underneath the index-level strength the AI trade is fracturing: Seeking Alpha&#x27;s 2027 outlook calls for continued rotation out of AI hardware into software, while Oracle&#x27;s cloud economics draw fresh scrutiny. Microsoft continues to get the benefit of the doubt on execution; Oracle does not.</p>
+      <details id="sector-1">
+        <summary>Read more</summary>
+        <div class="detail"><p>The sector&#x27;s headline risk today was regulatory, not macro. Bloomberg reported stricter chip export rules threatened to snap tech&#x27;s four-day winning streak, yet XLK rallied 1.26% on the session, outperforming the S&amp;P 500&#x27;s 0.82% gain and the Nasdaq&#x27;s 1.14% move. Either the rule-tightening headline hit before the open and faded, or the market is treating it as noise rather than a structural threat to the AI supply chain for now. That gap between the warning and the price action is itself the story: positioning in mega-cap tech remains resilient to regulatory headlines that would once have driven sharper selloffs.</p><p>Dispersion inside the AI trade is widening. Japanese AI chip names are being framed as a clean way to play data center demand without single-stock overhang, per Yahoo Finance&#x27;s roundup. Microsoft&#x27;s three-year narrative, built on Satya Nadella&#x27;s execution and an expanding AI application layer, continues to anchor bullish sentiment per Simply Wall St. Oracle sits on the opposite end: its fair value estimate moved lower as analysts debate AI cloud economics, and a co-CEO comment that 500 people could run its cloud despite a headcount of 141,000 is being read as either an efficiency story or an admission that the infrastructure buildout has outpaced the staffing model that supports it.</p><p>Nothing in today&#x27;s headlines points to a financing story for tech specifically, credit spreads were only modestly wider (IG OAS +1.04%, HY OAS +0.28%) with HYG essentially flat, so this is a valuation and positioning debate rather than a cost-of-capital one. Goldman&#x27;s Mark Wilson is flagging that consumer staples, at 20.8x, have now overtaken hyperscale cloud providers on valuation, framing 2027 as the year AI capex faces a payer reckoning. Separately, Sonu Varghese&#x27;s framing that 2028 AI capex lands at either $1 trillion or $2 trillion, with Nvidia needing the higher number to justify current multiples, is the kind of binary outcome that keeps the sector&#x27;s premium multiple a live argument rather than a settled one.</p><p>The next real test is whether the chip export rules referenced by Bloomberg actually tighten in a way that constrains shipments, which would matter far more for hardware names than today&#x27;s price action suggests. Beyond that, watch whether hyperscaler capex commentary in upcoming prints leans toward the $2 trillion case Nvidia needs or the $1 trillion downside Varghese floats, since that single variable is what the Goldman valuation-compression argument and the software-rotation thesis both hinge on.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5" target="_blank" rel="noopener">Bloomberg.com</a> · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMGdtUi15RlJ6Nlc0SG9LamZ2NjRBSnNEUDRNRjBaaW1rRGJCR2VsemhBMV9ZRXVGOExqQi1GRHZES3FYVl9vdWlHSUFfMVFaN2hzbkhGcEktZGhPSGlUcTlRQXFfbW9KTkNTUVFkWlh0NU9xM1QyZklqVmFlNEpTT25EMm9NZ1ptdG5fSXZHMjQwbUEwZEI2cVR4cG44VXBiN3dwNXNHRFA?oc=5" target="_blank" rel="noopener">Seeking Alpha</a> · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPeHpXejBhQ0JFeHBKYnZmU25LZ0pTZVFESmpwWDNwbkl4WTNNTi1YakU2R0ZJNlR4MFVvWFI4RWhteWwtRE9vZG9ONEZldWIwRkhYR0lONzVOOTVVSXdsRzBpTXZYbU9hRDVyMTlUVjNaNnIwaDVDLXd3WDBRbGNvU2NmVF9XZnlfMWExb2piaDNyTzg?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMihAJBVV95cUxPTXlwcjlyR2NCWWR2SDgxVEJBSmZ0ckRFWHpIZ0pWSDdCSGlaVDdxU1hPR0JmT0FreGJLdnhDNTBGX2FDcHFqYVZKbFhvcjhDRy1MdWZCRmJoN2s0cUlJcmVmY0tLWmRBOTdEWnV3N0xYQ1J4bzBkWEVWSjhZbk9NZHVGeVI5UmlmWTdpS3VjMXRhMDhnbmhLUVdVU1piLWhpZUhBaUdMWDk3NVZXemJnTTRxYWZqNWVnX0pCVTVhTkd6WG1OLVZRXzJ3cm5XQzFFaXUycHRNektCR3ZpMVY1d2NYNHByTlcxSDltZVdiUFFEa205X3BWc2FhWU1pRTliak5UOQ?oc=5" target="_blank" rel="noopener">Simply Wall St</a> · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOaHhOLU8wQlQ5MUFwWTBISmlZbW5UMWUzWFRBd3RNUHdPbUJiRERZaGhfeV9NUVMwOGNFVy1WcmtSR1cwZjlSeGNidUVuNzVoQXZuOEpVMlRtMUxyWm50ZUtwQVN4NDBSMGJSczMyc291YlRnSERGdTZNZF84TjQ3SlBTbVl3cG9UZzJYX0JPTm5uY0pleHA4QQ?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOHNHQlVGMjk0bTBaeUk4dDI1ajd5b2R4SUM2MGZHc0pBdjAwNkRMczltcWw2U0dYQ1dmYksxMTVvRXZjM25hdkZkcUxSTEJNZWR4aW0zV3hyTldBSEVvWTlPS3ZvQ1VFeW9nR2FUOXdGNW12NnFYdGZwRkdrdlhrbDJ3SHFzMy1vZ19nNU8zb2xwaVZLdE9ETUtMWHNDengtb205TmVOWktOc0k0UkNWaTJLQkhtREVUOXlLMWFKSHpkUFBFc3ZPRmRKUmdQX1Bf?oc=5" target="_blank" rel="noopener">TIKR.com</a> · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQb2lrdWhtRlU1WTNJZGpablhnSzhwRFgybjNuUEN1b2U4M3Y2QzhnbnVJeXZmcEwydXZISFRuQWF1QmdXeTJWTUpWUG82WmloWW5UU1ZPRFdzZlF0OV9TbmdzTHdRTmRncWVGSEdiZVFKdDloY1c3cWp3c29SNjVMaWxHMkpyVzRRVFdERi1VNjdXRmhzWUJaTTE5aHVfOWR4U2FaeGRid0kxWEdqcEk3a0hmM01IMjd0?oc=5" target="_blank" rel="noopener">24/7 Wall St.</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBBdFM4cWZFNlRvX2dheGIyX0VvSVVaY1BDZDZ4WmlPTnVadC1XZjA1SkpqTmQ2b20zMHpub2JoaGJTNjBmS2FSTWhrTDVxa0xUa0hvXzJwUFpZUEJDQ01UclVxTkZOQ3dUYkdhQWMtcE5BNXpwS1E?oc=5" target="_blank" rel="noopener">BigGo Finance</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Health Care <span class="tag up">XLV +0.68%</span></div>
+      <h3>FDA approval cycle broadens, picks winners</h3>
+      <p class="brief">XLV rose 0.68%, roughly in line with the broader tape (S&amp;P +0.82%, Nasdaq +1.14%). The sector&#x27;s move was driven less by macro than by a dense run of FDA actions hitting single names. Gilead gained on a CAR-T approval for blood cancer, Merck&#x27;s Keytruda combination won priority review, and the FDA cleared the first blood test for multiple cancer types. A Washington Post story on an FDA-permitted bleach trial added a reputational undercurrent to an otherwise constructive regulatory day.</p>
+      <details id="sector-2">
+        <summary>Read more</summary>
+        <div class="detail"><p>The dominant health care story today is the sheer volume of FDA decisions landing on the same session. Reuters reported Gilead shares gained after the FDA approved its CAR-T therapy for blood cancer. ABC News covered the first FDA-approved blood test capable of detecting multiple cancer types, a diagnostics milestone. PharmExec reported the FDA granted priority review to intismeran plus Keytruda, advancing Merck&#x27;s oncology combination pathway. Separately, NPR and Blank Rome both flagged that psychedelics are nearing FDA approval, though with strict limits likely to remain in place. The Washington Post&#x27;s report that the FDA permitted a trial testing bleach as a cancer treatment, which drew expert alarm, is the one story in the mix that cuts against the generally approval-friendly tone.</p><p>Gilead is the clearest single-name beneficiary, with shares gaining directly on the CAR-T approval, a large-cap biotech result that likely accounts for a meaningful share of XLV&#x27;s outperformance relative to a flat VIX backdrop. Merck&#x27;s priority review designation is a binary catalyst still ahead rather than a realized approval, so it supports sentiment without yet showing up as a confirmed revenue event. Psychedelic-focused names sit furthest out on the risk curve, since both NPR and Blank Rome frame the pathway as nearing approval but with restrictions that could limit commercial scope, which is why that subsector isn&#x27;t behaving like a clean positive catalyst today. The dispersion across the tape reflects where each name sits on the approval timeline, from realized (Gilead) to pending (Merck combination) to conditional (psychedelics).</p><p>Nothing in today&#x27;s headlines speaks directly to balance sheets, refinancing, or M&amp;A appetite in health care, so the more relevant angle is regulatory posture. The same session that delivered a CAR-T approval, a new diagnostic clearance, and a priority review also produced a story about the FDA permitting a trial design experts are calling alarming. That combination suggests an agency currently moving faster and more permissively across modalities, which is constructive for approval-dependent names in the near term but raises the odds of a public or congressional pushback story that could slow the pace later. For now it reads as a tailwind to approval-driven stock moves rather than a credit or leverage story.</p><p>The next signpost is whether the FDA&#x27;s psychedelics pathway firms up with the restrictions NPR and Blank Rome describe, since the scope of those limits will determine whether that becomes a real commercial category or a narrow one. Separately, watch whether the bleach-trial story generates enough pushback to prompt FDA comment or oversight attention, since that would be the catalyst that could shift the sector&#x27;s read on regulatory risk from a tailwind back toward a source of headline volatility.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ0hHUTRKOGdvb25HelhhOTluTmlkUkxSVWk0UkE5X1U0QU1GQ1VHblJOSUh6dnN0YXZvQ3lHckVIRDhlWEs4LXdzc25maGRSeHBQV2lGN3hYR2h5dEU5UnRmN1AxZkYzclJBM20xM3hDblRlZkJnMjliYVQxSTBQQVNkSzU4eVZwYTE2UVVmbENpSDBucVJ5T2FaR0E1aTlCODludQ?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVGs2aDFVSUdLSHc1UlFVVTE5TTk1MVR0ZWxEZWI1UXQ3aVlUSU5tUGxrR3RXRllJVTU5Zkg2enFIS0YzM18wQlNfX043R3VTZVgzZU1sQjVrbUsxeVJjZ2ctcXdtOGtxT2ZSQTJmdDg2LVJaT0NNNExFM3NkNU8wUVFHUWVBaW9RdWRDMTE0a1ZGYUdxa0paX2JZYXRWd1hDSDZ4WmYzM21zUGs?oc=5" target="_blank" rel="noopener">ABC News</a> · <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOdFdQS2hRbURpNGFvYzlyZmZZUTVoVnQ3b3BRNmt2MC1DaWx5aWNUWDBrbGNlTVBWSUJGbzdyUFJXZjNKbEhMejhpMWZ1cGJESDdrc1RURi1LQVE5VVVkZ3FwaXpDWVZuNlBpQ0FjNmVIQUY3N3UwOE1vRlowOVQwOWw5UVozaDZtZHJyUFAwQkM0QQ?oc=5" target="_blank" rel="noopener">PharmExec.com</a> · <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5GbWRNRTNrTnRUc0dPTTFtNHh3UmJwZm5aN0xtczY5aW1tOWZuRGdkS3FibDFoT0lfRHE2Z0I4REZ5UTdzWkhDWVA5OHBYSjVjVXlWbDNZUndNdEZhcVI3RlpxUE5XYlhGd21WcmVJRHNxbFVoYWNxM2VlYUZMZw?oc=5" target="_blank" rel="noopener">NPR</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQNnV0NWh4QUtKT0hFS2dxOTNWaXlPTTZWN3RhZW9sNDNzWDZJcG1MdWEwOTdINHBFMk85djUzWXpUTGxJMEthODNWUWF1eU9pb3lhSEw1ODM3ZWJEZ0lfZEVoVzdYa1Y5T180VU9jamtqeGZWN0VKaUpBcEZtdmVZcVo3eUhOV0J2eFJUTmxMbExNOWNoLW1YUzI3LUdlTUFxNHJhRUZOQS0xcndONWZscQ?oc=5" target="_blank" rel="noopener">Blank Rome LLP</a> · <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOd01PMmttNUYweTI4VmZGY1drU2VGdWQ0dW53VkhLWjV5R2xFMExuNUhJN0c2WTdsekF3bVZvWnhHQVhyTlVwZkNwQzQ1cFdwUGhGMlE0Vi1jN0tIZkUtclc0c3NQTkF4djlkVFJHSEpfc0hibTZaSXh4MEt0WmZpY2pWZlJCWG9sQlE5Y2dETUtfNXpoTEN2ZWVnQnp3RXFxV3YwNlBrMFE4eThsQWFjcnRvNkh0STV1UGc?oc=5" target="_blank" rel="noopener">The Washington Post</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Industrials <span class="tag up">XLI +1.28%</span></div>
+      <h3>Policy tailwinds widen the contractor base</h3>
+      <p class="brief">XLI rose 1.28% to 168.57, outpacing the S&amp;P 500&#x27;s 0.82% gain, with defense-industrial headlines and a 2.57% jump in WTI to 86.64 providing sector-specific lift on top of the broad rally. A DefenseScoop study found new entrants to the defense industrial base rising after a long decline, and the Pentagon awarded contracts for domestic foundry services, both pointing to policy-driven reshoring demand. Credit was mixed underneath the equity strength: IG spreads widened to 97bp (+1.04%) while HY OAS ticked up to 3.58 (+0.28%), a reminder that financing costs for capital-intensive buildouts aren&#x27;t getting cheaper even as stocks rally.</p>
+      <details id="sector-3">
+        <summary>Read more</summary>
+        <div class="detail"><p>The dominant thread today is policy-driven industrial base expansion rather than a single large-cap earnings or M&amp;A story. DefenseScoop&#x27;s study showing an uptick in new entrants to the defense industrial base after a major prior decline suggests the subcontractor and supplier pool is broadening again, a reversal of years of consolidation among prime contractors. That dovetails with the Pentagon&#x27;s awards for domestic foundry services, which signal continued government capital directed at onshoring chip and component capacity tied to defense production, a theme that has supported industrial and aerospace supply-chain names through the year.</p><p>Dispersion within the sector today looks tied to policy exposure rather than earnings surprises. Deere is called out specifically as the lead beneficiary among US industrial names linked to India tariff cuts, putting agricultural and construction machinery exporters in focus. Defense suppliers, both primes and the smaller entrants highlighted in the DefenseScoop study, are trading on the reshoring and onshoring narrative. WTI&#x27;s 2.57% move to 86.64 is a tailwind for industrial equipment tied to energy capex, though no headline today ties a specific name to that move directly.</p><p>The cost-plus versus fixed-price contract piece is the one headline with real capital structure relevance. Under cost-plus arrangements, contractors pass through inflation and carry less margin risk, while fixed-price contracts leave them exposed to cost overruns, a distinction that matters with CPI still running at 3.73% year over year. That tension sits alongside today&#x27;s modest widening in investment-grade spreads to 97bp, a reminder that the cost of capital for the foundry and domestic-capacity buildouts the Pentagon is funding is still rising at the margin, even if HY OAS at 3.58 remains contained by historical standards.</p><p>From here, watch whether the DoD&#x27;s domestic foundry awards translate into disclosed capex commitments from the industrial names involved, and whether further detail emerges on contract type (cost-plus versus fixed-price) for new defense awards, since that determines who bears inflation risk. On the trade side, any follow-through on India tariff policy affecting Deere and peers is the more immediate, market-moving catalyst to track into the next session.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNUVVmQ1FRT1NMLUtiY3dHbUVYbnBpUjBFdjN1WUtwTVV0WXp4Wm9JcjlMTDlnQVJqUklEZGd3eDYxQWlFbVdVajM5YVcwMVhsc0tuSl9ST09Ib3JraWtldmdsQmxMbGQ2Q2poTEdhLU1NeHgwOWp5MDFZaVJkc055VzdzSUE0dw?oc=5" target="_blank" rel="noopener">DefenseScoop</a> · <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPM1NOVHpSN1Vqdmg2OXpSd1FCcVlCaXpTVk5pSWg3dExCdnNDMVd1T2tKUmpwUXkxemhRaGZJQUVuU3d2NVk2UnJDWkttMWxoM05yYUFkLUNEQmhiQlEzVjFPR2t2XzdQcHFOQzhCUWtUR3k1Vy1SZEc1cWN2WDdhR1A4NjRQWXkwZnc?oc=5" target="_blank" rel="noopener">Envanter Medya</a> · <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1UZExFWnhsOWZ6bzFSN2lKSWV5X3UyeXlNUkZ5LXBSc1BDMXZIdzZSQldORTdzS3VGek9RSlR3V084UHJCSnVfMzRuQUZMZW1nWmxabDRUTFl3SWtTTGJweTZEU3FIZ2JiTm8weGpBcW9NbjRIb3FJ?oc=5" target="_blank" rel="noopener">Semiecosystem</a> · <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOcjFLbmV0WjlhaGhsU2pxOHg2T0NWWlh5X3R3eXY2ZkVFT05zblI1MFEtSVBhZW1WOF9LNzVrTmQtNlR3UWpQd0VEemU5eS1XSXB3cTQteHdMWHl4bXJyWXJ3S1BrZzZQMTdfTTlSVFNTYlo2TjBKRVdnUVdVNUZMbmF5bnFpX0RZTDhGNW9ObjlGRTRJQVNEZmxn?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Real Estate <span class="tag up">XLRE +0.90%</span></div>
+      <h3>Prime office deals defy rate overhang</h3>
+      <p class="brief">XLRE rose 0.90%, modestly outperforming a broadly higher tape led by the Nasdaq&#x27;s 1.14% gain. The sector&#x27;s headline flow points to a bifurcated office market: Class A and owner-occupier buyers are still transacting in Tempe, Milwaukee and San Jose even as the 10-year holds at 5.02%. Credit spreads barely moved, with HY OAS up 0.28% to 3.58 and IG OAS up 1.04% to roughly 0.98, so today&#x27;s gain reflects stable financing conditions rather than any easing in the cost of capital. The more notable thread is a Crain&#x27;s piece warning that further rate increases could end New York real estate&#x27;s current run.</p>
+      <details id="sector-4">
+        <summary>Read more</summary>
+        <div class="detail"><p>The office subsector is where today&#x27;s headline flow concentrates, and the pattern is consistent: prime assets keep clearing. A Tempe Class A complex sold as demand held up in that submarket, Milwaukee&#x27;s office recovery is described as gaining traction, and Lam Research bought large San Jose office buildings outright as an owner-occupier rather than as a yield-driven investor. Each of these is a transaction getting done despite a rate backdrop that remains restrictive by recent-cycle standards, which is itself the story: capital is selective but not frozen for the right assets.</p><p>The dispersion runs along quality lines rather than geography. Owner-user purchases like Lam Research&#x27;s, driven by operational need rather than cap-rate arbitrage, are closing in markets where institutional investors are still cautious, and that is a different demand source than the leasing-driven recoveries in Tempe and Milwaukee. The contrast case is ByteDance&#x27;s continued office land spending in Shanghai even as that market sits with excess vacancy, a bet that long-dated locational value outweighs near-term oversupply, which is the same logic underpinning US Class A resilience but applied to a market still working through a supply overhang rather than past it.</p><p>Rates are the backdrop rather than today&#x27;s mover: the 10-year was flat at 5.02% and SOFR ticked up to 4.19%, while HY and IG spreads moved only fractionally. That stability is why Class A deals are still clearing, but it also means borrowing costs have not actually improved, they have simply stopped getting worse. Crain&#x27;s framing of a possible threat to New York real estate&#x27;s &#x27;golden age&#x27; from rising rates into 2027 is the relevant read-through: the current run of transactions is happening at a 5% long rate, and the market narrative itself is flagging that this is a ceiling test, not a floor.</p><p>The setup from here hinges on whether the 10-year holds at or breaks above 5.02%, since that is the level multiple of today&#x27;s local-market pieces implicitly treat as the constraint on further cap-rate compression. Watch for whether Class A momentum in Tempe, Milwaukee and San Jose broadens into actual transaction volume in the mid-tier office stock, or stays confined to trophy and owner-user deals, since that gap is the clearest signal of how much further the office recovery narrative can run before financing costs force a repricing.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNXzlwaVg5ZXI3TWtwZGRfNE0tMDJDX3FSX2J3OXVIMElNelM2RUtvbGxsOVIyMWVPRjIxNWt5Z0t5SkFUVHhhN1VhMTZLLWE1ajQ2LTNtSkR0bjI0MEUwN05wLTNzR0x6OXBkaUFHeExtQTcwMDEzR1hKdUlFc2JNeTVPeHAycmF1STlNclhGX0V0T0JiYkdlejFRcw?oc=5" target="_blank" rel="noopener">The Business Journals</a> · <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNExkUVkzbVpfRGJqMEQtTmJsUy1XOVEweF9CY2RLS3JqREJ3bEV0R3lRaUtNNWpCUmU5ekZQMUlBai03eDU1N0U2LXpYTmJRdlB2ck1fSS1ZRkxDZ1h5eWo0V19IY2FMY0VIWUVTTnVXZ05odjdUXzFtZ0tWMXFTRElnVFMxSWI5TzV0UTdJSVdQUnhPVlpBeGFyU1VBUXVxUE5wcW41Y1R2cGFURGJ5WVM5cl9QWEViWENzTjFfLTg1dVk?oc=5" target="_blank" rel="noopener">Vocal</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNakJKdGhaZXdRa3Z4OFZvTEplN3dxTUFHYmg5c0NkZng3QVc3S3NkRUZBQnhBOHdMdkRLbEx0eFllanJSSXFmVzlkaTl0amdGcmlERGJWR1RFSkUxOFNlR1gyRXBrMWFsc2NJcGlxeG5mRTh4c1d1c2wwNDBkamJvOE9tWnZobVdLRjhxZGpHbEIwcTQ5cTRqOWp5VWJGNUZiUU50Qm13aGpBZHM5WjhGRQ?oc=5" target="_blank" rel="noopener">Crain&#x27;s New York Business</a> · <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE83Mmg4eENHY2sxSk1SMUpMdmtMR2RwZHo5Y2NMbG13eUNpVnduNzdYanh5U0RHTFRzU3Y5MXN3N0RwbEhMZHE1Y2xWWFpHdmZYSTVFNmNxckpfVTNjbmY1VTFPcjNHSWFaYzRMZGlSMjYyRmtNQ3Q5b19ncw?oc=5" target="_blank" rel="noopener">REBusinessOnline</a> · <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPa0RpdWxtMzVpMnpVaVBfeXpBUGIxQzZkVEJNd2h2b0NEd3JMX3hMa2gwY2FxOC1wY01uV3YtaVRxRDN0UlM5YTNnbndmcU5JU2pxZDlaVGNyM0FNV3otWTZXZW5FZldxSHJKTHpWY2R5ZVJxVWRDaDNIQUhRRlhvSnNScw?oc=5" target="_blank" rel="noopener">Hoodline</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Consumer Discretionary <span class="tag up">XLY +0.26%</span></div>
+      <h3>Holiday spend firm, luxury lags</h3>
+      <p class="brief">XLY added 0.26% to 118.39, trailing the S&amp;P&#x27;s 0.82% and Nasdaq&#x27;s 1.14% gains even as holiday spending data came in solid. Visa clocked 5.0% growth in U.S. holiday spending for 2027 and a separate retail tracker put the figure at 5.7%, with online and tech categories leading. The sector&#x27;s muted reaction despite an upside consumer print points to dispersion beneath the index, with China-exposed luxury names pulling the other way after Jefferies cut Zegna&#x27;s 2027 EPS forecast 11% on a China consumption slump.</p>
+      <details id="sector-5">
+        <summary>Read more</summary>
+        <div class="detail"><p>The holiday data itself was unambiguously good. Visa&#x27;s card data showed U.S. holiday spending up 5.0% in 2027, and Chain Drug Review&#x27;s tracker put the broader retail sales jump at 5.7%, both citing tech and online categories as the swing factor over brick-and-mortar. Small Business Trends framed it the same way, with online sales outpacing in-store growth. That is a healthy read on the U.S. consumer heading into year-end, and it is the kind of print that would normally lift the sector ETF more than 26 basis points.</p><p>The gap between the data and the tape is explained by what else hit the wires. Jefferies trimmed its 2027 EPS estimate for Zegna by 11%, citing a China consumption slump, a reminder that global luxury and apparel names inside the discretionary complex are facing a materially different demand backdrop than U.S. mass-market and online retail. Newsweek&#x27;s piece on an &#x27;affordability crisis&#x27; shaping Christmas spending patterns suggests the U.S. strength is concentrated in value-seeking and online channels rather than broad-based discretionary upgrading, which is consistent with online-heavy names outperforming apparel and luxury-adjacent names today.</p><p>Credit did not send a strong signal either way for the sector. HY OAS ticked up 0.28% to 3.58 and IG OAS rose 1.04% to 0.97, both modest moves that read as a slight firming in spread rather than any stress building around discretionary balance sheets. HYG was essentially flat, up 0.11%. Nothing in today&#x27;s set points to a financing-driven story for the sector, so the more relevant lens is valuation and positioning: the market appears to be pricing the holiday beat as narrow rather than sector-wide, leaving luxury and China-exposed names to re-rate lower on the Zegna cut while online-skewed retail holds up.</p><p>From here the swing factor is whether the U.S. online-led strength broadens into traditional retail reads over the next few prints, or whether the affordability-crisis narrative caps upside in physical retail categories. On the other side, any further read-through from China consumption data, including the kind of commentary in the Global Times and Xinhua pieces questioning whether a retail sales slowdown signals weaker overall consumption, will matter most for the luxury and China-linked names that just took the Zegna-style estimate cut.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ0VTUEhXcjV6LWhrZkZoTkVHM19yeGRWcDlkZkpxZkJYQXlwZHlVT2JpOVloRHVMMzVhV1JyXzBOQXNsc0hzZVhGU1ZVbjNVc2FzZl9zQ2xTNjJfMF9aeEtkN0RKMEFVTzdfTGt1Qkw3dzhZa1ZZekpmeHBTQzM2M0ZxZFRtNGdmWHl3MlJ0djg2R0VoYkU3VEVwNA?oc=5" target="_blank" rel="noopener">Retail TouchPoints</a> · <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOS1RDcmJ3RFJEeXNfTF9xYkMycG5UMTFuNkRGNFphOXFycC1FU2NnMExVMmpRMi1KcDlnNWs3Z2NjZ2tabFBJTkxwSDBMU19jZndTbkR0MTNRNlFzQWNjekVuYTRnWk1iVktrWl9xUFFndUFkTGlDdks5YVdJZmtfYlE2MHVsQkJLNWplQWNIMA?oc=5" target="_blank" rel="noopener">Chain Drug Review</a> · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPdEVXaWt2WFVHb0xxbHZlNjJUbF9XbWJZTnpGVDRjNk1ySUFPS2V4T1kwTW5Mcm5pUEk4TTVFUHRIekRhekZrYm95djVZd2VXc05FNjNTTlVWcFVERHVObWJzN2lBVmVCeVo0YUU4X2pIT3UyVE1KeDJORE9Fa3hEbnFYY0hVU0tSZzZsQXMyUVhESzNPdm5hemFoNGlycFZfMDFPTDVsNA?oc=5" target="_blank" rel="noopener">Newsweek</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9yYjJTUmtQLVY1Nnk4ZkwtSm1OUkdSUGt4dlBRSVlkdVItczVJMU5yRE8taDY5S2JQYzNXMmpWZEFGMV9fZ1QwRUVZWHhHUVljaG9xNDJzRHRjYmRDM0FxeXRZY25tLTZLeU14ZmdNNDZQOV9VTVE?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNRjJUanVZZnpqeXFQSFl6ZFpQajdTOUxkTndYbS1mT0kyLXhQTDBqb1R5WG0zT1lrWEN3dW1ZTmhDbWp1TlBWM0h6Q3d5dTZub2V4dEtFV3RqdHFxS2wzbjZtY00ya1lEN1VNcy1XRjhxLXoyQzdwd2dPOEdxU0FNVEh0SVdFRV9KYlBMWkFYNi1nek5L?oc=5" target="_blank" rel="noopener">Small Business Trends</a> · <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5kMU1CcXlFWVRsUlc4TmJVdTJ6dHVtT1k4YVBERVRxWHJpN1JJM2NzX1ZoMkRTSlZsNE85bEVzNDkyMzBqSXVoendJNm1XVkRyMXRiZmx4TmNrUnpfajNTUnVR?oc=5" target="_blank" rel="noopener">Global Times</a></div></div>
+      </details>
+    </article>
+    <article class="entry">
+      <div class="entry-label">Consumer Staples <span class="tag up">XLP +0.47%</span></div>
+      <h3>Pricing power runs dry, staples lag</h3>
+      <p class="brief">XLP rose 0.47% to 88.37, trailing the S&amp;P&#x27;s 0.82% gain and the Nasdaq&#x27;s 1.14% advance, the kind of lag typical for a defensive sector on a broad risk-on day. News flow was thin and mostly ETF explainer content rather than company-specific catalysts. The one substantive theme in the headlines is that staples brands are running out of room to raise prices as inflation cools, with CPI up 3.73% year over year but the index itself down 0.08% on the month. Credit spreads ticked modestly wider across both IG and HY, consistent with a quiet, unremarkable session for the sector.</p>
+      <details id="sector-6">
+        <summary>Read more</summary>
+        <div class="detail"><p>The dominant narrative in today&#x27;s staples coverage is structural rather than event-driven: an Entrepreneur piece argues consumer brands can no longer price their way to growth, meaning the post-2021 playbook of passing through cost inflation via list-price increases has largely exhausted itself. That lines up with the macro backdrop in the data: CPI year over year sits at 3.73% and the index itself slipped 0.08% on the month, so the easy input-cost justification for further increases is fading. A separate Simply Wall St piece frames this as staples names holding up as inflation cools, but the mechanism cuts both ways, since decelerating inflation also removes cover for further price hikes and shifts the growth burden back onto volume, mix, and innovation.</p><p>There is no single name or subsector driving today&#x27;s move. XLP&#x27;s 0.47% gain looks like broad, shallow support across the index rather than dispersion created by a standout mover, and the rest of the day&#x27;s headlines (First Trust&#x27;s FTXG, Invesco&#x27;s PBJ, iShares&#x27; KXI) are fund-level explainers and portfolio-composition pieces rather than fresh company news. That kind of content volume without a catalyst is itself informative: it suggests today was a low-information day for staples specifically, even as the broader tape rallied on something else entirely.</p><p>Credit conditions moved only modestly and don&#x27;t point to any stress specific to staples. IG OAS rose 1.04% to 0.97 and HY OAS rose 0.28% to 3.58, both small widenings that matter more for staples issuers given the sector skews investment grade. SOFR ticked up 0.48% to 4.19 and the 10-year held flat at 5.02%, so the funding backdrop for staples balance sheets is steady rather than deteriorating. Nothing in today&#x27;s headlines points to refinancing pressure or M&amp;A activity in the sector.</p><p>With pricing power fading as a growth lever, the next real test for staples is less about today&#x27;s tape and more about how individual companies answer the volume-and-innovation question the Entrepreneur piece raises. The catalyst to watch is the next round of staples earnings, where investors will be looking for organic volume growth rather than price-driven revenue, alongside further CPI prints that would either validate or undercut the inflation-cooling thesis.</p><div class="srcs">Sources: <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOemEtbWdIbzJMSEUxYW1ZQU83bV93UHRWV2JWSUo3UWhoeE9YRk9wWEV2WjRmRkZvdDczQU5nTC1NMkhicFF2YWlVZHd6VDFBZEFELTJFQWJSa3JtZzd5LWVvZTA1M0NPeGVqZnJ5LU9XOGVVYm5BSzRLLTBtbTYzTUl1U1JoLUxheGdxWXFxdmoxQVo1V0NmV2hKUjRPaW5JSUl1RzBpM2d1ckxTeWlxN0VRV3V2Y2sxWWlmbUswaUIwdkxUMWwwbmJmbEoza3A2dVN1VDNuLWo2Rkk?oc=5" target="_blank" rel="noopener">Entrepreneur</a> · <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxQUXdRVk83M1ZoWjRwYldyMGVVdnBBMHZkSHYzTFdaU0hGR2FUampZNGJkMzBKaExiblIycnhrc3JEOW1JV2hCTXRSX2tZbjE4Q0QzTmE1bUo0OEJYekZ6M2ZRZERMTWVJMTBVb1FWU3JjUExSb3FTb2hYSnVyM0NrQUhVQm9IbEVtTFhYam52c016UGo5VHlvbUhOS3ZJYnJvSmpQYmxyVnRyZVFKSW1iUDBDS3JycFJ1MjhDQzdWSC1MbUxVVUxuYk8xSmpucHM5Q0pFSkExN3RiRXF3WHJ0VNIB5gFBVV95cUxQel9sSnBmbmZpX3pTN3lEdFhwZlI0QXZsMERkUlVfWlo0Vm1lbGNUS3ppVlgwMXRwRW1ydmdEZXg1VEctVl9zY0ZNN1FUVTJqTWE5bmpnZlBpa01TTTlZbmkwcWNIdW5BM0tVUjk5dTh4NkZuaUZCeGdVUEJjOVRHN0JweGkxYUhRTHVVdmRJZUZoel83QzFtT2R5WTlRdXFZYVYyQzVVYnk5UnVzT1FJeXdsZ055aUs0UUdhRUw3WF9WNHdMcHp3c08zVUM1bHh1WW9kYm5VYzBTcGdQX3BxblYtLWpQZw?oc=5" target="_blank" rel="noopener">Simply Wall St</a></div></div>
+      </details>
+    </article>
+  
+  <hr class="rule">
+  <h2>On the Calendar</h2>
+  <section class="calendar"><h3>Data and events</h3><ul class="cal-list"><li>January FOMC rate decision, with Kalshi pricing an 88% probability of a hike following the pickup in PCE and core inflation</li><li>Weekly initial jobless claims, watched for whether the series continues to run unchanged at historically low levels despite the drop in job postings</li><li>Holiday-thinned trading through Christmas week, with volumes likely lighter and moves potentially exaggerated as a result</li><li>Follow-through on the US-China six-month trade truce extension, specifically any detail on the unresolved chip export tensions flagged alongside the deal</li><li>Primary high-yield issuance and refinancing activity to watch against Oaktree&#x27;s flagged $1.7 trillion junk maturity wall, the largest on record</li></ul></section>
+
+  <hr class="rule">
+
+  
+  <footer class="site-foot">
+    <p class="back"><a href="../index.html">&larr; Back to the latest edition</a></p>
+    <p class="disc-main">For informational purposes only. Not investment advice. Please do your own research before making any investment decision.</p>
+    <p class="disc-fine">Summaries are generated automatically from published headlines and may contain errors or bias. Views expressed are my own and do not represent those of my employer.</p>
+    <p class="built">Built 2026-12-24 08:15 ET.</p>
+    <a class="li-link" href="https://www.linkedin.com/in/ian-anthony1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor"/><circle cx="6.9" cy="6.9" r="1.95" fill="#000"/><rect x="5.2" y="10" width="3.4" height="9" fill="#000"/><path d="M10.6 10h3.25v1.4c.55-.95 1.7-1.7 3.3-1.7 3.1 0 3.75 2 3.75 4.7V19h-3.4v-4c0-1.1-.1-2.3-1.6-2.3s-1.85 1.15-1.85 2.25V19H10.6z" fill="#000"/></svg><span>Connect with me</span></a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var t = document.getElementById('arcToggle');
+  var d = document.getElementById('arcDrawer');
+  var s = document.getElementById('arcScrim');
+  var c = document.getElementById('arcClose');
+  if (!t || !d || !s) return;
+
+  function open() {
+    d.hidden = false; s.hidden = false;
+    requestAnimationFrame(function () {
+      d.classList.add('open'); s.classList.add('open');
+    });
+    t.setAttribute('aria-expanded', 'true');
+  }
+  function close() {
+    d.classList.remove('open'); s.classList.remove('open');
+    t.setAttribute('aria-expanded', 'false');
+    setTimeout(function () { d.hidden = true; s.hidden = true; }, 220);
+    t.focus();
+  }
+  function toggle() {
+    if (d.classList.contains('open')) { close(); } else { open(); }
+  }
+
+  t.addEventListener('click', toggle);
+  s.addEventListener('click', close);
+  if (c) c.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && d.classList.contains('open')) close();
+  });
+})();
+</script>
+</body>
+</html>
